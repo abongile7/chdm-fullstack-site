@@ -1,0 +1,76 @@
+
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main id="main">
+  <section class="page-hero wards-hero">
+    <div class="container">
+      <span class="pill">Wards & Communities</span>
+      <h1>Ward access should feel connected to people, places and leadership.</h1>
+      <p class="lead">This redesign turns ward information into a clearer community experience: search entry, local municipality context, official IEC verification links and visible district leadership that residents recognise.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-col align-start">
+      <div class="feature-panel">
+        <h2>Find a ward area</h2>
+        <form id="ward-lookup-form" class="inline-form" autocomplete="off">
+          <label class="sr-only" for="ward-search">Search municipality or area</label>
+          <input id="ward-search" name="q" type="text" placeholder="Search Komani, Whittlesea, Engcobo, Cala..." />
+          <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+        <div id="ward-results" class="stack-list compact">
+          <% wards.forEach((ward) => { %>
+            <article class="list-card ward-result-card">
+              <div class="meta"><span><%= ward.municipality %></span><span><%= ward.focus %></span></div>
+              <h3><%= ward.area %></h3>
+              <p><strong><%= ward.ward %></strong> · <%= ward.councillor %></p>
+              <p><%= ward.notes %></p>
+            </article>
+          <% }) %>
+        </div>
+      </div>
+      <div class="feature-panel">
+        <h2>Official ward tools</h2>
+        <p>For production use, the municipality should link this page directly to the official IEC ward-councillor lookup and Municipal Demarcation Board resources so that ward verification remains official and current.</p>
+        <div class="stack-list compact">
+          <article class="list-card">
+            <h3>IEC ward councillor lookup</h3>
+            <p>Residents can confirm official ward representation through the IEC tool.</p>
+            <a href="<%= siteMeta.wardLookupUrl %>" target="_blank" rel="noreferrer">Open IEC tool</a>
+          </article>
+          <article class="list-card">
+            <h3>Municipal Demarcation Board</h3>
+            <p>Use MDB resources for ward-delimitation references and boundary data.</p>
+            <a href="<%= siteMeta.demarcationUrl %>" target="_blank" rel="noreferrer">Open demarcation resources</a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">Leadership pictures for ward-facing pages</span>
+        <h2>District leadership should remain visible on community pages.</h2>
+        <p>This section gives the wards area a stronger human face by showing the district office-bearers and Mayoral Committee members with their official images.</p>
+      </div>
+      <div class="leader-grid">
+        <% leadership.slice(0, 6).forEach((person) => { %>
+          <article class="leader-card leader-card-compact accent-<%= person.accent %>">
+            <div class="leader-image-wrap">
+              <img class="leader-image" src="<%= person.image %>" alt="<%= person.name %>" />
+            </div>
+            <div class="leader-body">
+              <p class="leader-role"><%= person.role %></p>
+              <h3><%= person.name %></h3>
+              <a href="mailto:<%= person.email %>"><%= person.email %></a>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>

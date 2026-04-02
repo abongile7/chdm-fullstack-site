@@ -1,0 +1,59 @@
+
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="pill">Resident Services</span>
+      <h1>Customer care, complaint logging and issue escalation.</h1>
+      <p class="lead">The live backend replaces one-way information pages with a real complaint-capture workflow and gives officials a review dashboard.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container two-col">
+      <div class="feature-panel">
+        <h2>Customer-care channels</h2>
+        <ul class="check-list">
+          <li>Call or WhatsApp: <strong><%= siteMeta.phone %></strong></li>
+          <li>Email: <a href="mailto:<%= siteMeta.email %>"><%= siteMeta.email %></a></li>
+          <li>Fraud hotline: <strong><%= siteMeta.fraudPhone %></strong></li>
+          <li>Online complaints: <a href="<%= siteMeta.complaintsUrl %>" target="_blank" rel="noreferrer">complaints.chrishanidm.gov.za</a></li>
+        </ul>
+      </div>
+      <div class="feature-panel">
+        <h2 id="complaint-form">Log a service issue</h2>
+        <form class="ajax-form" data-endpoint="/api/services/report">
+          <div class="form-grid">
+            <label><span>Full name *</span><input name="fullName" required /></label>
+            <label><span>Email</span><input name="email" type="email" /></label>
+            <label><span>Phone *</span><input name="phone" required /></label>
+            <label><span>Municipality *</span>
+              <select name="municipality" required>
+                <option value="">Select municipality</option>
+                <% localMunicipalities.forEach((municipality) => { %>
+                  <option value="<%= municipality %>"><%= municipality %></option>
+                <% }) %>
+              </select>
+            </label>
+            <label><span>Category *</span>
+              <select name="category" required>
+                <option value="">Select issue</option>
+                <option>No water</option>
+                <option>Water leak</option>
+                <option>Sanitation blockage</option>
+                <option>Billing issue</option>
+                <option>Infrastructure fault</option>
+                <option>General service complaint</option>
+              </select>
+            </label>
+            <label><span>Location</span><input name="location" placeholder="Street / area / ward" /></label>
+            <label class="full"><span>Issue details *</span><textarea name="details" required placeholder="Describe the issue clearly"></textarea></label>
+          </div>
+          <button class="btn btn-primary" type="submit">Submit service request</button>
+          <p class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>

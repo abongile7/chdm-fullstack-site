@@ -1,0 +1,61 @@
+
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="pill">Online Jobs Portal</span>
+      <h1>Replace hand-delivered applications with a digital jobs workflow.</h1>
+      <p class="lead">Applicants can browse vacancies, apply online and receive a submission reference. HR can review applications through the admin dashboard.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container two-col">
+      <div>
+        <div class="section-heading">
+          <span class="eyebrow">Current vacancies</span>
+          <h2>Featured opportunities</h2>
+        </div>
+        <div class="stack-list">
+          <% jobs.forEach((job) => { %>
+            <article class="list-card">
+              <div class="meta"><span><%= job.department %></span><span>Closes <%= job.closingDate %></span></div>
+              <h3><%= job.title %></h3>
+              <p><strong><%= job.location %></strong> · <%= job.type %></p>
+              <p><%= job.summary %></p>
+              <ul class="mini-list">
+                <% job.requirements.forEach((requirement) => { %><li><%= requirement %></li><% }) %>
+              </ul>
+              <p class="job-ref">Reference: <strong><%= job.id %></strong></p>
+            </article>
+          <% }) %>
+        </div>
+      </div>
+      <div class="feature-panel">
+        <h2>Apply online</h2>
+        <form class="ajax-form" data-endpoint="/api/jobs/apply" enctype="multipart/form-data">
+          <div class="form-grid">
+            <label><span>Full name *</span><input name="fullName" required /></label>
+            <label><span>Email *</span><input name="email" type="email" required /></label>
+            <label><span>Phone *</span><input name="phone" required /></label>
+            <label><span>ID number / passport</span><input name="idNumber" /></label>
+            <label><span>Vacancy *</span>
+              <select name="jobId" required>
+                <option value="">Select vacancy</option>
+                <% jobs.forEach((job) => { %>
+                  <option value="<%= job.id %>"><%= job.title %> — <%= job.id %></option>
+                <% }) %>
+              </select>
+            </label>
+            <label><span>Municipality / town</span><input name="municipality" placeholder="Komani, Cala, Engcobo..." /></label>
+            <label class="full"><span>Cover note</span><textarea name="coverNote" placeholder="Short motivation or summary"></textarea></label>
+            <label class="full"><span>CV / supporting file</span><input name="cvFile" type="file" accept=".pdf,.doc,.docx,.jpg,.png" /></label>
+          </div>
+          <button class="btn btn-primary" type="submit">Submit application</button>
+          <p class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>

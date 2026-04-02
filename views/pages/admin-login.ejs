@@ -1,0 +1,28 @@
+
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main id="main">
+  <section class="page-hero">
+    <div class="container narrow">
+      <span class="pill">Admin access</span>
+      <h1>Review submissions and live form activity.</h1>
+      <p class="lead">Use the admin dashboard to review jobs applications, complaint submissions, contact messages and notice sign-ups.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container narrow">
+      <div class="feature-panel">
+        <% if (errorMessage) { %><p class="alert-error"><%= errorMessage %></p><% } %>
+        <form method="post" action="/admin/login">
+          <div class="form-grid">
+            <label><span>Username</span><input name="username" required /></label>
+            <label><span>Password</span><input name="password" type="password" required /></label>
+          </div>
+          <button class="btn btn-primary" type="submit">Sign in</button>
+        </form>
+        <p class="helper">Default demo credentials can be changed via environment variables.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>

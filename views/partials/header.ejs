@@ -1,0 +1,28 @@
+
+<header class="site-header">
+  <div class="container nav-shell">
+    <a href="/" class="brand" aria-label="Chris Hani District Municipality home">
+      <img class="brand-logo" src="<%= siteMeta.logoPath %>" alt="Chris Hani District Municipality official logo" />
+      <span class="brand-text">
+        <strong>Chris Hani District Municipality</strong>
+        <small><%= siteMeta.strapline %></small>
+      </span>
+    </a>
+    <button class="mobile-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="nav-links" aria-label="Primary navigation">
+      <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Home</a>
+      <a href="/leadership" class="<%= currentPath.startsWith('/leadership') ? 'active' : '' %>">Leadership</a>
+      <a href="/wards" class="<%= currentPath.startsWith('/wards') ? 'active' : '' %>">Wards</a>
+      <a href="/news" class="<%= currentPath.startsWith('/news') ? 'active' : '' %>">News</a>
+      <a href="/services" class="<%= currentPath.startsWith('/services') ? 'active' : '' %>">Services</a>
+      <a href="/documents" class="<%= currentPath.startsWith('/documents') ? 'active' : '' %>">Documents</a>
+      <a href="/tenders" class="<%= currentPath.startsWith('/tenders') ? 'active' : '' %>">Tenders</a>
+      <a href="/jobs" class="<%= currentPath.startsWith('/jobs') ? 'active' : '' %>">Jobs</a>
+      <a href="/contact" class="<%= currentPath.startsWith('/contact') ? 'active' : '' %>">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-secondary" href="/wards">Find my ward</a>
+      <a class="btn btn-primary" href="/jobs">Jobs portal</a>
+    </div>
+  </div>
+</header>

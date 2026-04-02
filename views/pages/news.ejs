@@ -1,0 +1,25 @@
+
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="pill">News & Notices</span>
+      <h1>Recent official municipal updates.</h1>
+      <p class="lead">This redesign separates official CHDM news, notices and alerts into clearer cards and categories instead of a crowded mixed feed.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container card-grid two">
+      <% news.forEach((item) => { %>
+        <article class="list-card">
+          <div class="meta"><span><%= item.category %></span><span><%= item.date %></span></div>
+          <h3><%= item.title %></h3>
+          <p><%= item.summary %></p>
+          <a href="<%= item.link %>" target="_blank" rel="noreferrer">Read official post</a>
+        </article>
+      <% }) %>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>

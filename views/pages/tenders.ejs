@@ -1,0 +1,25 @@
+
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="pill">Tenders & Quotations</span>
+      <h1>Cleaner procurement visibility for suppliers and residents.</h1>
+      <p class="lead">Procurement opportunities should be grouped by status, deadline and category, with clearer access to official tender documents and supplier guidance.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container card-grid two">
+      <% tenders.forEach((item) => { %>
+        <article class="list-card">
+          <div class="meta"><span><%= item.category %></span><span><%= item.status %></span></div>
+          <h3><%= item.title %></h3>
+          <p>Indicative date: <strong><%= item.closingDate %></strong></p>
+          <a href="<%= item.url %>" target="_blank" rel="noreferrer">Open official source</a>
+        </article>
+      <% }) %>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>

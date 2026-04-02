@@ -1,0 +1,28 @@
+
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="pill">Documents Centre</span>
+      <h1>Searchable planning, reporting and policy resources.</h1>
+      <p class="lead">The current CHDM site already publishes key documents. This redesign makes those files easier to browse and prioritises the most important items first.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <input class="filter-input" data-filter-target=".document-card" data-filter-source=".js-doc-title" type="text" placeholder="Filter documents by title, category or year" />
+      <div class="card-grid two">
+        <% documents.forEach((item) => { %>
+          <article class="document-card list-card">
+            <div class="meta"><span><%= item.category %></span><span><%= item.year %></span></div>
+            <h3 class="js-doc-title"><%= item.title %></h3>
+            <p>Status: <strong><%= item.status %></strong></p>
+            <a href="<%= item.url %>" target="_blank" rel="noreferrer">Open document</a>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>

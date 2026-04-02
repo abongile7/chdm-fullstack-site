@@ -1,0 +1,160 @@
+
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main id="main">
+  <section class="hero-section civic-hero" style="background-image:linear-gradient(180deg,rgba(5,38,63,.74),rgba(5,38,63,.56)),url('<%= siteMeta.heroImage %>')">
+    <div class="container hero-grid hero-grid-wide">
+      <div>
+        <span class="pill">Official CHDM identity • Queenstown / Komani visual • leadership and ward access</span>
+        <h1>Welcome to Chris Hani District Municipality.</h1>
+        <p class="lead hero-copy">This refreshed homepage presents Chris Hani District Municipality as a modern public-service platform: easier to navigate, stronger on leadership visibility, clearer about wards and local municipalities, and ready for online jobs, service requests, documents and procurement access.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/jobs">Apply for jobs online</a>
+          <a class="btn btn-secondary" href="/wards">Find my ward</a>
+          <a class="btn btn-secondary" href="/services#complaint-form">Report a service issue</a>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><strong><%= siteMeta.population %></strong><span>Population in the 2025 One Plan (2022 population snapshot)</span></div>
+          <div class="stat-card"><strong><%= siteMeta.councillors %></strong><span>Councillors currently described in CHDM’s district governance profile</span></div>
+          <div class="stat-card"><strong><%= siteMeta.municipalities %></strong><span>Local municipalities served through one district platform</span></div>
+          <div class="stat-card"><strong><%= siteMeta.satelliteOffices %></strong><span>Functional satellite offices mentioned in CHDM planning documents</span></div>
+        </div>
+      </div>
+      <aside class="hero-panel">
+        <div class="hero-panel-inner">
+          <img class="hero-logo" src="<%= siteMeta.logoPath %>" alt="Chris Hani District Municipality official logo" />
+          <h2>What this improved homepage fixes</h2>
+          <ul class="feature-bullets">
+            <li>Stronger district identity using the official CHDM logo styling</li>
+            <li>Queenstown / Komani visual wallpaper for a location-driven first impression</li>
+            <li>Leadership cards with real official photos instead of blank placeholders</li>
+            <li>Ward and municipality access designed around community use</li>
+            <li>A front door for jobs, complaints, documents, tenders and contact</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section intro-strip">
+    <div class="container two-col align-start">
+      <div class="feature-panel">
+        <span class="eyebrow">About the district</span>
+        <h2>A district platform that speaks clearly about Chris Hani.</h2>
+        <p>Chris Hani District Municipality brings together six local municipalities across the Eastern Cape Midlands. The renewed homepage should immediately explain who the municipality serves, where it works, how residents can get help, and how stakeholders can connect with leadership, opportunities and information.</p>
+        <p>The proposal below keeps the authority of the official CHDM identity, but modernises the layout, navigation and user journeys for residents, businesses, suppliers, job-seekers and officials.</p>
+      </div>
+      <div class="feature-panel">
+        <span class="eyebrow">District footprint</span>
+        <div class="municipality-grid">
+          <% localMunicipalities.forEach((name) => { %>
+            <article class="mini-card"><%= name %></article>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">Leadership visibility</span>
+        <h2>Leadership should be visible, recognisable and easy to contact.</h2>
+        <p>The current CHDM website already lists the district office-bearers and portfolio heads. This redesign uses their official images to make leadership more accessible to the public and easier to present in ward and service contexts.</p>
+      </div>
+      <div class="leader-grid">
+        <% leadership.slice(0, 8).forEach((person) => { %>
+          <article class="leader-card accent-<%= person.accent %>">
+            <div class="leader-image-wrap">
+              <img class="leader-image" src="<%= person.image %>" alt="<%= person.name %>" />
+            </div>
+            <div class="leader-body">
+              <p class="leader-role"><%= person.role %></p>
+              <h3><%= person.name %></h3>
+              <p><%= person.summary %></p>
+              <a href="mailto:<%= person.email %>"><%= person.email %></a>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">Ward and community experience</span>
+        <h2>A better way to show wards, communities and local municipal access.</h2>
+        <p>Residents should be able to move from a district homepage into their municipality, ward and community context quickly. These cards model that experience while linking back to the official IEC ward lookup for final ward-confirmation workflows.</p>
+      </div>
+      <div class="card-grid three ward-home-grid">
+        <% wards.forEach((ward) => { %>
+          <article class="ward-card-home">
+            <div class="ward-card-top">
+              <span class="ward-chip"><%= ward.area %></span>
+              <span class="ward-focus"><%= ward.focus %></span>
+            </div>
+            <h3><%= ward.municipality %></h3>
+            <p class="ward-meta"><strong><%= ward.ward %></strong> · <%= ward.councillor %></p>
+            <p><%= ward.notes %></p>
+            <a href="/wards">Open ward page</a>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container two-col align-start">
+      <div>
+        <div class="section-heading">
+          <span class="eyebrow">Recent official updates</span>
+          <h2>Current issues and community updates stay visible on the homepage.</h2>
+          <p>Roadshows, ward engagement, smart water meters, annual-report consultations and public accounts sessions are the kinds of current items that should remain high on the homepage.</p>
+        </div>
+        <div class="stack-list">
+          <% news.slice(0, 5).forEach((item) => { %>
+            <article class="list-card">
+              <div class="meta"><span><%= item.category %></span><span><%= item.date %></span></div>
+              <h3><%= item.title %></h3>
+              <p><%= item.summary %></p>
+            </article>
+          <% }) %>
+        </div>
+      </div>
+      <div>
+        <div class="section-heading">
+          <span class="eyebrow">Fast public access</span>
+          <h2>Key actions should never be buried.</h2>
+        </div>
+        <div class="quick-grid">
+          <a href="/jobs" class="action-card">
+            <h3>Jobs portal</h3>
+            <p>Move vacancy applications online and reduce manual paperwork.</p>
+          </a>
+          <a href="/services" class="action-card">
+            <h3>Customer care</h3>
+            <p>Report service issues, submit complaints and track support pathways.</p>
+          </a>
+          <a href="/documents" class="action-card">
+            <h3>Documents</h3>
+            <p>Annual reports, IDP, policy and governance documents in one place.</p>
+          </a>
+          <a href="/tenders" class="action-card">
+            <h3>Tenders & quotations</h3>
+            <p>Supplier opportunities and procurement information with clearer access.</p>
+          </a>
+          <a href="/leadership" class="action-card">
+            <h3>Leadership directory</h3>
+            <p>Real photos, titles and emails for district political leadership.</p>
+          </a>
+          <a href="/contact" class="action-card">
+            <h3>Contact CHDM</h3>
+            <p>Main office details, customer care and service access channels.</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>

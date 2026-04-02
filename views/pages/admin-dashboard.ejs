@@ -1,0 +1,81 @@
+
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="pill">Admin Dashboard</span>
+      <h1>Submission review and export centre.</h1>
+      <p class="lead">This dashboard gives CHDM staff a simple operational view of forms captured through the website.</p>
+      <form action="/admin/logout" method="post" style="margin-top:1rem">
+        <button class="btn btn-secondary" type="submit">Log out</button>
+      </form>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container stats-grid">
+      <div class="stat-card"><strong><%= stats.applications %></strong><span>Job applications</span></div>
+      <div class="stat-card"><strong><%= stats.complaints %></strong><span>Service requests</span></div>
+      <div class="stat-card"><strong><%= stats.contacts %></strong><span>Contact messages</span></div>
+      <div class="stat-card"><strong><%= stats.newsletter %></strong><span>Newsletter sign-ups</span></div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="container stack-list">
+      <article class="feature-panel">
+        <div class="panel-header">
+          <h2>Job applications</h2>
+          <a class="btn btn-secondary" href="/admin/export/jobs.csv">Export CSV</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Reference</th><th>Name</th><th>Vacancy</th><th>Email</th><th>Status</th><th>Submitted</th></tr></thead>
+            <tbody>
+              <% applications.forEach((row) => { %>
+                <tr><td><%= row.reference %></td><td><%= row.fullName %></td><td><%= row.jobId %></td><td><%= row.email %></td><td><%= row.status %></td><td><%= row.submittedAt %></td></tr>
+              <% }) %>
+              <% if (!applications.length) { %><tr><td colspan="6">No applications yet.</td></tr><% } %>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="feature-panel">
+        <div class="panel-header">
+          <h2>Service requests</h2>
+          <a class="btn btn-secondary" href="/admin/export/complaints.csv">Export CSV</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Reference</th><th>Name</th><th>Municipality</th><th>Category</th><th>Status</th><th>Submitted</th></tr></thead>
+            <tbody>
+              <% complaints.forEach((row) => { %>
+                <tr><td><%= row.reference %></td><td><%= row.fullName %></td><td><%= row.municipality %></td><td><%= row.category %></td><td><%= row.status %></td><td><%= row.submittedAt %></td></tr>
+              <% }) %>
+              <% if (!complaints.length) { %><tr><td colspan="6">No service requests yet.</td></tr><% } %>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="feature-panel">
+        <div class="panel-header">
+          <h2>Contact messages</h2>
+          <a class="btn btn-secondary" href="/admin/export/contacts.csv">Export CSV</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Reference</th><th>Name</th><th>Email</th><th>Subject</th><th>Submitted</th></tr></thead>
+            <tbody>
+              <% contacts.forEach((row) => { %>
+                <tr><td><%= row.reference %></td><td><%= row.fullName %></td><td><%= row.email %></td><td><%= row.subject %></td><td><%= row.submittedAt %></td></tr>
+              <% }) %>
+              <% if (!contacts.length) { %><tr><td colspan="5">No messages yet.</td></tr><% } %>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>

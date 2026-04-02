@@ -1,0 +1,31 @@
+
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main id="main">
+  <section class="page-hero leadership-hero">
+    <div class="container">
+      <span class="pill">Leadership & Governance</span>
+      <h1>Current Chris Hani District leadership, presented with real official images.</h1>
+      <p class="lead">This page replaces blank placeholders with a cleaner leadership gallery that reflects the office-bearers and portfolio leads published by CHDM’s official pages.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container leader-grid">
+      <% leadership.forEach((person) => { %>
+        <article class="leader-card accent-<%= person.accent %>">
+          <div class="leader-image-wrap">
+            <img class="leader-image" src="<%= person.image %>" alt="<%= person.name %>" />
+          </div>
+          <div class="leader-body">
+            <p class="leader-role"><%= person.role %></p>
+            <h3><%= person.name %></h3>
+            <p><%= person.summary %></p>
+            <p class="office"><strong><%= person.office %></strong></p>
+            <a href="mailto:<%= person.email %>"><%= person.email %></a>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>

@@ -1,0 +1,39 @@
+
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="pill">Contact & Directory</span>
+      <h1>Clearer municipal contact channels.</h1>
+      <p class="lead">The contact experience now separates customer care, fraud reporting, general enquiries and online messages.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container two-col">
+      <div class="feature-panel">
+        <h2>Main channels</h2>
+        <ul class="check-list">
+          <li>Address: <%= siteMeta.address %></li>
+          <li>Care-line: <%= siteMeta.phone %></li>
+          <li>Email: <%= siteMeta.email %></li>
+          <li>Fraud & corruption hotline: <%= siteMeta.fraudPhone %></li>
+        </ul>
+      </div>
+      <div class="feature-panel">
+        <h2>Send a message</h2>
+        <form class="ajax-form" data-endpoint="/api/contact">
+          <div class="form-grid">
+            <label><span>Full name *</span><input name="fullName" required /></label>
+            <label><span>Email *</span><input name="email" type="email" required /></label>
+            <label class="full"><span>Subject</span><input name="subject" /></label>
+            <label class="full"><span>Message *</span><textarea name="message" required placeholder="How can CHDM help you?"></textarea></label>
+          </div>
+          <button class="btn btn-primary" type="submit">Send message</button>
+          <p class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>
